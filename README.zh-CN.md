@@ -153,7 +153,7 @@ $env:PYTHONPATH = 'server/src;scripts'
 server/.venv/Scripts/python.exe -m pytest server/tests scripts/tests -q
 ```
 
-最新全套测试与编译检查结果见[当前验证记录](docs/TEST_VALIDATION_20261010.md)。离线测试不代表原生游戏行为或存档长期模拟稳定性已验收。
+最新全套测试与编译检查结果见[当前验证记录](docs/TEST_VALIDATION_20261103.md)。离线测试不代表原生游戏行为或存档长期模拟稳定性已验收。
 
 ## 发布与文档
 

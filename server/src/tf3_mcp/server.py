@@ -1230,6 +1230,83 @@ async def cancel_project(project_id: str) -> dict:
 
 
 @mcp.tool()
+async def asset_export_capabilities() -> dict:
+    """Offline model/texture export capabilities and configured Blender availability."""
+    from .asset_export import capabilities
+    return capabilities()
+
+
+@mcp.tool()
+async def discover_asset_sources(content_root: str, namespace: str = '') -> dict:
+    """Read local TF3 content directory and discover directory/ZIP mounts. No game connection.
+
+    Base resources use namespace ''. For mods pass their actual mod ID and content root.
+    Does not infer active game load order; ambiguous resources must be disambiguated.
+    """
+    import asyncio
+    from .asset_sources import discover_sources
+    return await asyncio.to_thread(discover_sources, content_root, namespace)
+
+
+@mcp.tool()
+async def list_asset_resources(sources: list[dict], kind: str = 'model', search: str = '',
+                               offset: int = 0, limit: int = 100) -> dict:
+    """Offline local resource catalog. Sources: [{path,namespace:'',prefix:''}].
+
+    path is a ZIP or content directory; prefix is its virtual mount path.
+    kind: model/mesh/material/texture/all. Returns exact qualified paths for export.
+    """
+    import asyncio
+    from .asset_sources import Sources
+    def read():
+        with Sources(sources) as mounted:
+            return mounted.catalog(kind, search, offset, limit)
+    return await asyncio.to_thread(read)
+
+
+@mcp.tool()
+async def export_model_assets(sources: list[dict], model_resource: str, output_dir: str,
+                              formats: list[str] | None = None, lods: list[int] | None = None,
+                              blender_executable: str | None = None, allow_missing: bool = False,
+                              include_animations: bool = True, animation_names: list[str] | None = None,
+                              animation_fps: int = 30) -> dict:
+    """Export a complete local TF3 model package, never modifying the game or sources.
+
+    Default formats: native, obj, fbx, gltf, glb; all zero-based LODs. Converted
+    formats require Blender 4.3+ (argument or TF3_MCP_BLENDER). Always includes
+    original mdl/msh/blob/mtl/animations and recursively referenced texture files,
+    PNG/TGA conversions, provenance/checksums and a manifest. A new output directory
+    is required. allow_missing is only for explicitly incomplete native-only bundles.
+    Resource Lua is never executed; computed/generator models cannot be converted.
+    FBX/glTF/GLB include stored FILE_REF/KEYFRAME/KEYFRAME_MATRIX animations and
+    native skinning by default. Events become independent named clips; optionally
+    select animation_names or disable include_animations. animation_fps is 1-120.
+    OBJ contains the rest pose. Procedural game controllers and color/dirt/rust
+    shaders are preserved but not executed or baked. Native files remain unchanged.
+    """
+    import asyncio
+    from .asset_export import export_model
+    return await asyncio.to_thread(export_model, sources, model_resource, output_dir,
+                                   formats, lods, blender_executable, allow_missing,
+                                   include_animations, animation_names, animation_fps)
+
+
+@mcp.tool()
+async def export_texture_assets(sources: list[dict], resources: list[str], output_dir: str,
+                                formats: list[str] | None = None, flip_dds: bool = True) -> dict:
+    """Export 1-256 local textures as original bytes, PNG and/or TGA (default all).
+
+    Works without Blender/game. Sources use explicit ZIP/directory mounts.
+    A new output directory is required; no source modification. DDS normalization
+    flips converted images vertically to the TGA/standard UV convention; original
+    files are byte-exact. Set flip_dds=False for raw decoded pixel orientation.
+    """
+    import asyncio
+    from .asset_export import export_textures
+    return await asyncio.to_thread(export_textures, sources, resources, output_dir, formats, flip_dds)
+
+
+@mcp.tool()
 async def build_vehicle_repaint(source_archive: str, model_entry: str, source_resource: str,
                                 texture_entry: str, output_dir: str, mod_id: str, title: str,
                                 overlays: list[dict] | None = None,

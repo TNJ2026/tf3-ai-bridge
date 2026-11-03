@@ -13,10 +13,16 @@ test = [
     "pytest>=8",
     "lupa>=2.0",
 ]
+export-test = [
+    "pytest>=8",
+    "assimp_py>=1.2; python_version >= '3.12'",
+    "numpy>=1.26",
+]
 
 [project.scripts]
 tf3-mcp = "tf3_mcp.server:main"
 tf3-bridge = "tf3_mcp.cli:main"
+tf3-assets = "tf3_mcp.asset_export:main"
 
 [build-system]
 requires = ["hatchling"]

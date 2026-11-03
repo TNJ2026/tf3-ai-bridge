@@ -9,6 +9,7 @@
 
 | 要做什么 | 先读 | 再读 |
 |---|---|---|
+| 导出模型、动画、网格、材质和贴图供外部编辑 | [资源导出](reference/ASSET_EXPORT.md) | 原生完整包、OBJ/FBX/glTF/GLB、PNG/TGA、关键帧、骨架蒙皮与程序动画边界 |
 | 恢复全部道路属性、移除全部新增道具 | [完整移除范围与备份](reference/ALL_ADDED_RESOURCES_REMOVAL.md) | v0.12.119撤销全部资源覆盖，移除新增道路、车型和设施；存档缺失资源及既有道路验收边界 |
 | 小型街道参数恢复与历史修改 | [小型街道当前配置](reference/SMALL_STREET_500.md) | v0.12.116撤销速度／绿色／speedCoeffs覆盖，恢复原版约50 km/h；既有道路待重载验收 |
 | 小型乡村道路历史修改 | [小型乡村道路历史配置](reference/SMALL_COUNTRY_800.md) | v0.12.119撤销500 km/h、曲率系数和绿色样式覆盖 |

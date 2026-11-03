@@ -117,8 +117,7 @@ flowchart LR
 | [no_gui.py](../../server/src/tf3_mcp/no_gui.py)                                             | 接收器状态、锁、请求账本和通道发布      |
 | [ui_log.py](../../server/src/tf3_mcp/ui_log.py)                                             | 参数约束及日志协议解析            |
 | [bridge.script.lua](../../mod/tf3_mcp_bridge/content/tf3_mcp_bridge/bridge.script.lua)      | 游戏内查询、提案、原生命令及响应       |
-| [farm_balance.script.lua](../../mod/tf3_mcp_bridge/content/farm_balance.script.lua)         | 原版农场及直升机场的定向加载修改器      |
-| [road_adjustments.script.lua](../../mod/tf3_mcp_bridge/content/road_adjustments.script.lua) | postRun阶段直接修改内置道路并独立读回 |
+| [已移除的资源覆盖](../reference/ALL_ADDED_RESOURCES_REMOVAL.md) | 农场、直升机场及道路修改器已移除，当前不覆盖原版属性 |
 
 ## 7. 通用 TF3 模组结构与加载方式
 
@@ -1250,7 +1249,7 @@ MCP 把游戏能力包装成 AI 可调用的工具；本地通道跨越外部 Py
 
 ## 15. 贴图、涂装、道具模型及其他资源能做什么
 
-核对日期：2026-10-21。原15.1～15.7合并为下表，统一列出游戏原生API、模组资源机制和本项目工具。新增美术文件、注册可选资源、创建地图实例分别验收；表中能力不代表当前游戏已加载或已完成现场验证。
+核对日期：2026-10-27。原15.1～15.7合并为下表，统一列出游戏原生API、模组资源机制和本项目工具。新增美术文件、注册可选资源、创建地图实例分别验收；表中能力不代表当前游戏已加载或已完成现场验证。
 
 | 分类 | 可实现的功能与操作 | API、项目工具或制作路径 |
 |---|---|---|
@@ -1262,4 +1261,6 @@ MCP 把游戏能力包装成 AI 可调用的工具；本地通道跨越外部 Py
 
 核对入口：[MCP工具](../../server/src/tf3_mcp/server.py)、[本地涂装生成器](../../server/src/tf3_mcp/repaint_builder.py)、[世界操作白名单](../../server/src/tf3_mcp/world_commands.py)；官方依据：[资源仓库API](https://wiki.transportfever3.com/script-doc/api/res.html)、[Repaint机制](https://wiki.transportfever3.com/doku.php?id=modding:vehicles:repaints)、[道具示例](https://wiki.transportfever3.com/doku.php?id=modding:introduction)、[景观资源](https://wiki.transportfever3.com/doku.php?id=modding:environment:landscapeassets)、[地面贴图](https://wiki.transportfever3.com/doku.php?id=modding:constructions:groundtextures)。
 
-本次只重排汇总文档，没有连接游戏、制作或安装资源、修改模组版本、上传或恢复监控。
+模型与贴图现可通过离线资源工具导出：`export_model_assets` 输出原生资源包及 OBJ、FBX、glTF、GLB；FBX/glTF/GLB 默认包含存储关键帧、命名动作片段和骨架蒙皮，OBJ 为静态初始姿态。`export_texture_assets` 输出原始贴图、PNG、TGA，资源发现／查询用 `discover_asset_sources` 和 `list_asset_resources`。转换格式需要 Blender，程序动画和游戏专用着色参数保留在原生包而不执行；完整参数、依赖和验收边界见[资源导出](../reference/ASSET_EXPORT.md)。
+
+资源能力介绍不代表游戏内资源已加载；离线导出、原生加载和实际运营分别验收。

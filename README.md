@@ -153,7 +153,7 @@ $env:PYTHONPATH = 'server/src;scripts'
 server/.venv/Scripts/python.exe -m pytest server/tests scripts/tests -q
 ```
 
-See the [current validation record](docs/TEST_VALIDATION_20261010.md) for the latest full-suite results and compilation checks. Offline tests do not certify native game behavior or long-running save stability.
+See the [current validation record](docs/TEST_VALIDATION_20261103.md) for the latest full-suite results and compilation checks. Offline tests do not certify native game behavior or long-running save stability.
 
 ## Publishing and documentation
 
